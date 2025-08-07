@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Game Site with School Mode</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  #game-container {
+    margin-top: 20px;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #school-mode-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0; bottom: 0;
+    background: white;
+    color: black;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Mini Game Site</h1>
+
+<button id="toggle-school-mode">Toggle School Mode</button>
+
+<div id="game-container">
+  <p>Click the button below to play the game:</p>
+  <button id="play-btn">Play Game</button>
+  <div id="game-output" style="margin-top: 10px; font-size: 1.2rem;"></div>
+</div>
+
+<div id="school-mode-overlay">School Mode Active - Game Hidden</div>
+
+<script>
+  const playBtn = document.getElementById('play-btn');
+  const output = document.getElementById('game-output');
+  const toggleBtn = document.getElementById('toggle-school-mode');
+  const schoolOverlay = document.getElementById('school-mode-overlay');
+  const gameContainer = document.getElementById('game-container');
+
+  let schoolMode = false;
+
+  toggleBtn.addEventListener('click', () => {
+    schoolMode = !schoolMode;
+    if (schoolMode) {
+      schoolOverlay.style.display = 'flex';
+      gameContainer.style.display = 'none';
+    } else {
+      schoolOverlay.style.display = 'none';
+      gameContainer.style.display = 'block';
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (schoolMode) {
+      output.textContent = 'Game is hidden in School Mode.';
+      return;
+    }
+    // Simple game simulation: random win/lose
+    const win = Math.random() < 0.5;
+    output.textContent = win ? 'You won! 🎉' : 'You lost. Try again!';
+  });
+</script>
+
+</body>
+</html>
